@@ -1,0 +1,405 @@
+/* ==========================================================================
+   1. REINICIO (RESET) Y CONFIGURACIONES GENERALES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a0f0b; /* Fondo general café ceniza ultra oscuro (Modo Oscuro) */
+    color: #e6dfda; /* Texto principal en tono crema claro para alto contraste */
+    line-height: 1.6;
+}
+
+.contenedor-principal {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   2. PORTADA / ENCABEZADO (Cinematográfico y nocturno)
+   ========================================================================== */
+.portada {
+    background-color: #110907; /* El punto más oscuro de la noche */
+    color: #ffffff;
+    text-align: center;
+    padding: 50px 20px;
+    border-bottom: 4px solid #ffb300; /* Destello ámbar central */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+.portada h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+}
+
+.portada h2 {
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: #ffb300; /* Oro viejo / Ámbar artificial */
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+}
+
+.descripcion-objetivo {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1rem;
+    background-color: rgba(38, 22, 17, 0.7); /* Caja integrada en la oscuridad */
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 4px solid #ffb300;
+    color: #d7ccc8;
+}
+
+/* ==========================================================================
+   3. BLOQUES DE CONTENIDO (TARJETAS EN MODO OSCURO)
+   ========================================================================== */
+.tarjeta-bloque {
+    background-color: #261611; /* Café carbón texturizado para las tarjetas */
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+    border: 1px solid #3e2723; /* Borde rústico sutil */
+}
+
+.tarjeta-bloque h3 {
+    color: #ffb300; /* Los títulos brillan como los faroles en tus fotos */
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #3e2723;
+    padding-bottom: 5px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.tarjeta-bloque h4 {
+    margin: 15px 0 5px 0;
+    color: #d7ccc8;
+    font-size: 1.05rem;
+}
+
+.tarjeta-bloque p {
+    margin-bottom: 12px;
+    text-align: justify;
+    color: #bcaaa4; /* Texto descriptivo ligeramente opaco para no cansar */
+}
+
+/* Integración impecable con tus 3 imágenes */
+.imagen-simulador {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    border: 1px solid #5d4037;
+    filter: brightness(0.9) contrast(1.1); /* Sintoniza el brillo con el entorno oscuro */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+/* ==========================================================================
+   4. FORMULARIOS E INPUTS AJUSTADOS AL DARK MODE
+   ========================================================================== */
+.panel-simulador {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 25px;
+    margin-bottom: 5px;
+}
+
+#formCarburante, #formAlimentos, #formTransporte {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.grupo-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.grupo-campo label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #d7ccc8;
+}
+
+.grupo-campo input, 
+.grupo-campo select {
+    padding: 10px;
+    font-size: 1rem;
+    border: 2px solid #4e342e;
+    border-radius: 6px;
+    outline: none;
+    background-color: #1c100c; /* Input oscuro */
+    color: #ffffff; /* Texto de escritura blanco */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.grupo-campo input:focus, 
+.grupo-campo select:focus {
+    border-color: #ffb300; /* Foco ámbar brillante */
+    box-shadow: 0 0 8px rgba(255, 179, 0, 0.3);
+}
+
+/* Opciones del menú desplegable */
+.grupo-campo select option {
+    background-color: #261611;
+    color: #ffffff;
+}
+
+/* Botones de acción */
+.grupo-botones {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.btn-principal {
+    background-color: #ffb300; /* Botón ámbar de alto contraste */
+    color: #1a0f0b; /* Texto oscuro adentro */
+}
+
+.btn-principal:hover {
+    background-color: #ffa000;
+}
+
+.btn-secundario {
+    background-color: #4e342e; /* Botón oscuro secundario */
+    color: #d7ccc8;
+}
+
+.btn-secundario:hover {
+    background-color: #5d4037;
+}
+
+/* ==========================================================================
+   5. CAJA DE RESULTADOS DINÁMICOS
+   ========================================================================== */
+.caja-salida {
+    background-color: #1c100c;
+    border: 2px dashed #5d4037;
+    padding: 20px;
+    border-radius: 6px;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.texto-espera {
+    color: #8d6e63;
+    font-style: italic;
+    text-align: center !important;
+}
+
+.tarjeta-resultado {
+    width: 100%;
+}
+
+.resultado-titulo {
+    color: #ffb300 !important;
+    font-weight: 700;
+    margin-bottom: 12px !important;
+}
+
+.resultado-bloque-datos p {
+    margin-bottom: 6px;
+    border-bottom: 1px solid #3e2723;
+    padding-bottom: 4px;
+    color: #e6dfda;
+}
+
+.caja-alerta-extra {
+    background-color: #3e2723; /* Bloque de advertencia integrado */
+    border-left: 4px solid #ffb300;
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 4px;
+}
+
+.resaltar-dinero {
+    color: #ff5252; /* Rojo neón dramático sobre el fondo oscuro */
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Alertas de niveles optimizadas para contrastar en modo oscuro */
+.alerta-nivel {
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.afectacion-baja {
+    background-color: rgba(51, 105, 30, 0.3);
+    color: #9ccc65;
+    border: 1px solid #558b2f;
+}
+
+.afectacion-media {
+    background-color: rgba(230, 81, 0, 0.3);
+    color: #ffb74d;
+    border: 1px solid #ef6c00;
+}
+
+.afectacion-alta {
+    background-color: rgba(183, 28, 28, 0.4);
+    color: #ff8a80;
+    border: 1px solid #b71c1c;
+}
+
+.mensaje-error-box {
+    background-color: rgba(183, 28, 28, 0.3);
+    border: 1px dashed #ff5252;
+    padding: 15px;
+    border-radius: 6px;
+    width: 100%;
+    text-align: center;
+    color: #ff8a80;
+}
+
+.animate-fade {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   6. TABLA DE CASOS DE ESTUDIO (MODO OSCURO)
+   ========================================================================== */
+.tabla-responsiva {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #3e2723;
+}
+
+th {
+    background-color: #3e2723;
+    color: #ffb300;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: #1c100c;
+}
+
+/* ==========================================================================
+   7. PIE DE PÁGINA (FOOTER)
+   ========================================================================== */
+.pie-pagina {
+    background-color: #110907; /* Fondo ultra oscuro a juego con la portada */
+    color: #bcaaa4;
+    padding: 35px 20px;
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 4px;
+    border-top: 3px solid #ffb300;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
+}
+
+.creditos p {
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+}
+
+.enlaces-proyecto a {
+    color: #ffb300;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.enlaces-proyecto a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.pie-pagina .separador {
+    color: #3e2723;
+    margin: 0 10px;
+}
+
+/* ==========================================================================
+   8. DISEÑO RESPONSIVO (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .panel-simulador {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .caja-salida {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .portada h1 {
+        font-size: 1.7rem;
+    }
+
+    .portada h2 {
+        font-size: 1.1rem;
+    }
+
+    .grupo-botones {
+        flex-direction: column;
+    }
+
+    .pie-pagina {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .pie-pagina .separador {
+        display: none;
+    }
+
+    .enlaces-proyecto a {
+        display: block;
+        margin: 8px 0;
+    }
+}

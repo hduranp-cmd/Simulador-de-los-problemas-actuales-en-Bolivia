@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Web: Gestión de Recursos en Contexto de Crisis</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 1. Inicio / Portada -->
+    <header class="portada">
+        <h1>Simulador Multi-Escenario de Crisis Económica</h1>
+        <h2>Análisis de Abastecimiento, Alimentos y Transporte</h2>
+        <p class="descripcion-objetivo">
+            <strong>Objetivo:</strong> Evaluar el impacto financiero y logístico de la crisis mediante modelos matemáticos aplicados a tres entornos críticos: reservas de combustible, canasta familiar y costos de transporte.
+        </p>
+    </header>
+
+    <main class="contenedor-principal">
+
+        <!-- 2. Contexto General -->
+        <section id="contexto" class="tarjeta-bloque">
+            <h3>📊 Contexto Socioeconómico del Proyecto</h3>
+            <p>
+                Este simulador educativo analiza factores que afectan directamente la economía familiar y comunitaria: la escasez y control de reservas en carburantes, la inflación de precios de la canasta básica, y el incremento en costes operativos de transporte debido a desvíos o bloqueos de rutas.
+            </p>
+        </section>
+
+        <!-- ==========================================
+             MÓDULO 1: ABASTECIMIENTO DE CARBURANTES
+             ========================================== -->
+        <div class="panel-simulador">
+            <section class="tarjeta-bloque col-formulario">
+                <h3>⛽ 1. Simulador de Carburantes</h3>
+                <!-- IMAGEN DEL CASO -->
+                <img src="img/carburante.png" alt="Estación de servicio y combustible" class="imagen-simulador">
+                
+                <p>Calcula cuántos días durará la reserva según el consumo diario.</p>
+                <form id="formCarburante">
+                    <div class="grupo-campo">
+                        <label for="reservaInicial">Reserva inicial (Litros):</label>
+                        <input type="number" id="reservaInicial" min="1" placeholder="Ej. 10000" required>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="consumoDiario">Consumo diario estimado (Litros):</label>
+                        <input type="number" id="consumoDiario" min="1" placeholder="Ej. 1200" required>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="reabastecimiento">Reabastecimiento diario (Litros):</label>
+                        <input type="number" id="reabastecimiento" min="0" placeholder="Ej. 300" required>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="nivelCritico">Nivel crítico de reserva (Litros):</label>
+                        <input type="number" id="nivelCritico" min="0" placeholder="Ej. 2000" required>
+                    </div>
+                    <div class="grupo-botones">
+                        <button type="button" id="btnCalcularCarb" class="btn-principal">Calcular Reserva</button>
+                        <button type="button" id="btnLimpiarCarb" class="btn-secundario">Limpiar</button>
+                    </div>
+                </form>
+            </section>
+            <section class="tarjeta-bloque col-resultados">
+                <h3>📈 Reporte de Carburantes</h3>
+                <div id="resCarburante" class="caja-salida">
+                    <p class="texto-espera">Ingrese los datos para calcular la duración de la reserva.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==========================================
+             MÓDULO 2: PRECIOS DE ALIMENTOS
+             ========================================== -->
+        <div class="panel-simulador">
+            <section class="tarjeta-bloque col-formulario">
+                <h3>🍎 2. Simulador de Precios de Alimentos</h3>
+                <!-- IMAGEN DEL CASO -->
+                <img src="img/alimentos.png" alt="Canasta de alimentos básicos" class="imagen-simulador">
+                
+                <p>Calcula el gasto extra mensual debido al incremento de precios.</p>
+                <form id="formAlimentos">
+                    <div class="grupo-campo">
+                        <label for="producto">Producto básico:</label>
+                        <select id="producto" required>
+                            <option value="" disabled selected>-- Seleccione --</option>
+                            <option value="Arroz">Arroz</option>
+                            <option value="Papa">Papa</option>
+                            <option value="Aceite">Aceite</option>
+                        </select>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="precioAnterior">Precio anterior (Bs.):</label>
+                        <input type="number" id="precioAnterior" min="0.1" step="0.1" placeholder="Ej. 8">
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="precioActual">Precio actual (Bs.):</label>
+                        <input type="number" id="precioActual" min="0.1" step="0.1" placeholder="Ej. 11">
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="cantidadMensual">Cantidad consumida al mes:</label>
+                        <input type="number" id="cantidadMensual" min="1" placeholder="Ej. 10">
+                    </div>
+                    <div class="grupo-botones">
+                        <button type="button" id="btnCalcularAlim" class="btn-principal">Calcular Alimentos</button>
+                        <button type="button" id="btnLimpiarAlim" class="btn-secundario">Limpiar</button>
+                    </div>
+                </form>
+            </section>
+            <section class="tarjeta-bloque col-resultados">
+                <h3>📈 Reporte de Alimentos</h3>
+                <div id="resAlimentos" class="caja-salida">
+                    <p class="texto-espera">Ingrese los datos para evaluar el impacto en la canasta familiar.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==========================================
+             MÓDULO 3: COSTO DE TRANSPORTE
+             ========================================== -->
+        <div class="panel-simulador">
+            <section class="tarjeta-bloque col-formulario">
+                <h3>🚌 3. Simulador de Gasto en Transporte</h3>
+                <!-- IMAGEN DEL CASO -->
+                <img src="img/transporte.png" alt="Ruta vehicular o bloqueos viales" class="imagen-simulador">
+                
+                <p>Estime el aumento del costo debido a desvíos o bloqueos.</p>
+                <form id="formTransporte">
+                    <div class="grupo-campo">
+                        <label for="distanciaNormal">Distancia normal (Km):</label>
+                        <input type="number" id="distanciaNormal" min="0.1" step="0.1" placeholder="Ej. 10" required>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="distanciaDesvio">Distancia con desvío (Km):</label>
+                        <input type="number" id="distanciaDesvio" min="0.1" step="0.1" placeholder="Ej. 16" required>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="costoKm">Costo por Kilómetro (Bs.):</label>
+                        <input type="number" id="costoKm" min="0.1" step="0.1" placeholder="Ej. 2" required>
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="viajesSemana">Viajes por semana:</label>
+                        <input type="number" id="viajesSemana" min="1" placeholder="Ej. 5" required>
+                    </div>
+                    <div class="grupo-botones">
+                        <button type="button" id="btnCalcularTrans" class="btn-principal">Calcular Transporte</button>
+                        <button type="button" id="btnLimpiarTrans" class="btn-secundario">Limpiar</button>
+                    </div>
+                </form>
+            </section>
+            <section class="tarjeta-bloque col-resultados">
+                <h3>📈 Reporte de Transporte</h3>
+                <div id="resTransporte" class="caja-salida">
+                    <p class="texto-espera">Ingrese los datos para calcular el incremento logístico.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- 5. Casos de Estudio Obligatorios -->
+        <section id="casos-estudio" class="tarjeta-bloque">
+            <h3>🧪 Casos de Estudio para Probar (Guía Oficial)</h3>
+            <p>Datos predefinidos para validar la precisión de los modelos matemáticos:</p>
+            <div class="tabla-responsiva">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Módulo</th>
+                            <th>Datos de Entrada</th>
+                            <th>Resultado Esperado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Carburantes</strong></td>
+                            <td>Reserva: 10000L | Consumo: 1200L | Reabast: 300L | Crítico: 2000L</td>
+                            <td>Días para nivel crítico: 8.9 días. Alerta de desabastecimiento.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Alimentos</strong></td>
+                            <td>Arroz | Precio Ant: 8 Bs. | Precio Act: 11 Bs. | Cantidad: 10 u</td>
+                            <td>Aumento: 37.50%. Gasto Extra: 30.00 Bs. al mes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Transporte</strong></td>
+                            <td>Normal: 10Km | Desvío: 16Km | Costo/Km: 2 Bs. | Viajes/Sem: 5</td>
+                            <td>Gasto adicional semanal: 60.00 Bs. Gasto mensual: 240.00 Bs.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6. Conclusiones -->
+        <section id="conclusiones" class="tarjeta-bloque">
+            <h3>💡 Conclusiones del Proyecto</h3>
+            <p>
+                Los modelos matemáticos demuestran que las crisis de distribución y la inflación tienen un efecto en cadena. La escasez de combustible provoca desvíos de transporte, lo cual eleva los costos logísticos e impacta de manera directa en el precio final de los alimentos de la canasta básica.
+            </p>
+        </section>
+    </main>
+
+    <!-- 7. Créditos y Enlaces Obligatorios -->
+    <footer class="pie-pagina">
+        <div class="creditos">
+            <p><strong>Desarrollado por:</strong> Huascar Duran Palenque </p>
+            <p><strong>Materia:</strong> Programación Web I</p>
+            <p>© 2026 - Proyecto de Simulación Interactiva en Contexto de Crisis</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
